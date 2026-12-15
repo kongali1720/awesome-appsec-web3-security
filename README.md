@@ -43,6 +43,7 @@
 ## 🧭 Table of Contents
 
 - [Security Architecture](#-security-architecture--audit-workflow)
+- [Automated Security Controls](#-automated-security-controls)
 - [1. API, Auth & Payment Gateway Security](#-1-api-auth--payment-gateway-security)
 - [2. Smart Contract & EVM Audit Tools](#-2-smart-contract--evm-audit-tools)
 - [3. Threat Intelligence, CVE & Exploit Feeds](#-3-threat-intelligence-cve--exploit-feeds)
@@ -138,6 +139,28 @@ flowchart TB
 ```
 
 **Architecture Objective:** Establish a defense-in-depth security workflow covering API exposure, financial transaction integrity, smart contract assurance, infrastructure hardening, and production readiness.
+
+---
+
+## 🛡️ Automated Security Controls
+
+The repository uses an automated security pipeline to improve
+software supply-chain visibility and workflow assurance.
+
+| Workflow | Security Function |
+|---|---|
+| [Secret Scanning](.github/workflows/secret-scan.yml) | Gitleaks secret detection |
+| [GitHub Actions Security Audit](.github/workflows/zizmor.yml) | Zizmor workflow analysis |
+| [OSV Dependency Scan](.github/workflows/osv-scanner.yml) | Dependency vulnerability scanning |
+| [Dependency Review](.github/workflows/dependency-review.yml) | Pull request dependency review |
+| [SBOM Generation](.github/workflows/sbom.yml) | SPDX JSON software inventory |
+| [OpenSSF Scorecard](.github/workflows/scorecard.yml) | Supply-chain security assessment |
+
+See [AppSec Pipeline Documentation](docs/security/APPSEC-PIPELINE.md)
+and [Security Policy](SECURITY.md).
+
+**Coverage note:** Dependency scanners require supported manifests or
+lockfiles. An SBOM only inventories components detected by its generator.
 
 ---
 
