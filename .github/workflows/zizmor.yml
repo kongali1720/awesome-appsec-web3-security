@@ -25,5 +25,4 @@ jobs:
         uses: zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b # v0.8.0
         with:
           inputs: .github/workflows
-          version: v1.33.1
           advanced-security: false
