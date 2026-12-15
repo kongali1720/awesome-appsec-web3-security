@@ -1,0 +1,26 @@
+name: Markdown Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    name: Markdown Quality Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Markdown Linter
+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
+        with:
+          config: .markdownlint-cli2.jsonc
+          globs: "**/*.md"
