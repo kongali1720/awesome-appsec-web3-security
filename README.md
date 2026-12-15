@@ -155,12 +155,16 @@ software supply-chain visibility and workflow assurance.
 | [Dependency Review](.github/workflows/dependency-review.yml) | Pull request dependency review |
 | [SBOM Generation](.github/workflows/sbom.yml) | SPDX JSON software inventory |
 | [OpenSSF Scorecard](.github/workflows/scorecard.yml) | Supply-chain security assessment |
+| [Trivy Filesystem Scan](.github/workflows/trivy-filesystem.yml) | Vulnerability, misconfiguration, secret, and license scanning |
+| [License Compliance](.github/workflows/license-compliance.yml) | ScanCode license and copyright identification |
 
 See [AppSec Pipeline Documentation](docs/security/APPSEC-PIPELINE.md)
 and [Security Policy](SECURITY.md).
 
 **Coverage note:** Dependency scanners require supported manifests or
-lockfiles. An SBOM only inventories components detected by its generator.
+lockfiles. Trivy filesystem scanning does not replace container image
+scanning. License detection and copyright findings require human review.
+An SBOM only inventories components detected by its generator.
 
 ---
 

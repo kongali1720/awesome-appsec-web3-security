@@ -8,8 +8,11 @@ This repository uses automated security checks, including:
 - Zizmor GitHub Actions workflow auditing.
 - OSV dependency vulnerability scanning.
 - Dependency review for pull requests.
-- SPDX SBOM generation.
+- SPDX SBOM generation with Syft.
 - OpenSSF Scorecard.
+- Trivy filesystem vulnerability and misconfiguration scanning.
+- Trivy secret and license detection.
+- ScanCode license, copyright, and package analysis.
 
 ## Security Coverage
 
@@ -20,7 +23,14 @@ They do not guarantee that the repository is free from vulnerabilities.
 
 Dependency scanning coverage depends on supported manifests
 and lockfiles. SBOM output reflects components detected
-by the generator.
+by its generator.
+
+License detection is an automated identification process.
+Detected licenses and copyright statements require human review
+before legal or distribution decisions are made.
+
+Trivy filesystem scanning does not replace container image scanning.
+A separate image workflow is required when container images exist.
 
 ## Reporting a Vulnerability
 
