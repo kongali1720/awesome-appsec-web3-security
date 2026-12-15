@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   generate-sbom:
-    name: Generate SPDX Software Bill of Materials
+    name: Generate and Validate SPDX SBOM
     runs-on: ubuntu-latest
 
     permissions:
@@ -34,10 +34,57 @@ jobs:
           upload-release-assets: false
           dependency-snapshot: false
 
-      - name: Upload SBOM artifact
+      - name: Validate SPDX SBOM
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("sbom.spdx.json")
+
+          if not path.is_file() or path.stat().st_size == 0:
+              raise SystemExit("ERROR: SBOM missing or empty")
+
+          with path.open(encoding="utf-8") as file:
+              sbom = json.load(file)
+
+          required = [
+              "spdxVersion",
+              "dataLicense",
+              "SPDXID",
+              "name",
+              "documentNamespace",
+              "creationInfo",
+              "packages",
+          ]
+
+          missing = [key for key in required if key not in sbom]
+          if missing:
+              raise SystemExit(f"ERROR: Missing SPDX fields: {missing}")
+
+          if not isinstance(sbom["packages"], list):
+              raise SystemExit("ERROR: SPDX packages must be a list")
+
+          if not isinstance(sbom["creationInfo"], dict):
+              raise SystemExit("ERROR: Invalid SPDX creationInfo")
+
+          print(f"SPDX version: {sbom['spdxVersion']}")
+          print(f"Document: {sbom['name']}")
+          print(f"Packages detected: {len(sbom['packages'])}")
+          print("SPDX structural validation: PASS")
+          PY
+
+      - name: Generate and verify SHA-256 checksum
+        run: |
+          sha256sum sbom.spdx.json > sbom.spdx.json.sha256
+          sha256sum --check sbom.spdx.json.sha256
+
+      - name: Upload SBOM and integrity checksum
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: awesome-appsec-web3-security-sbom
-          path: sbom.spdx.json
+          path: |
+            sbom.spdx.json
+            sbom.spdx.json.sha256
           if-no-files-found: error
           retention-days: 30
