@@ -1,0 +1,9 @@
+{
+  "policy_version": "1.0",
+  "minimum_package_count": 1,
+  "minimum_purl_coverage_percent": 0,
+  "minimum_version_coverage_percent": 0,
+  "minimum_license_coverage_percent": 0,
+  "minimum_supplier_coverage_percent": 0,
+  "fail_on_threshold_breach": false
+}

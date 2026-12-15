@@ -153,12 +153,12 @@ software supply-chain visibility and workflow assurance.
 | [GitHub Actions Security Audit](.github/workflows/zizmor.yml) | Zizmor workflow analysis |
 | [OSV Dependency Scan](.github/workflows/osv-scanner.yml) | Dependency vulnerability scanning |
 | [Dependency Review](.github/workflows/dependency-review.yml) | Pull request dependency review |
-| [SBOM Generation](.github/workflows/sbom.yml) | SPDX JSON software inventory |
+| [SBOM Generation](.github/workflows/sbom.yml) | SPDX inventory, signed provenance, quality scorecard, and dependency intelligence |
 | [OpenSSF Scorecard](.github/workflows/scorecard.yml) | Supply-chain security assessment |
 | [Trivy Filesystem Scan](.github/workflows/trivy-filesystem.yml) | Vulnerability, misconfiguration, secret, and license scanning |
 | [License Compliance](.github/workflows/license-compliance.yml) | ScanCode license and copyright identification |
 
-See [AppSec Pipeline Documentation](docs/security/APPSEC-PIPELINE.md)
+See [SBOM Quality & Supply Chain Intelligence](docs/security/SBOM-QUALITY-INTELLIGENCE.md), See [AppSec Pipeline Documentation](docs/security/APPSEC-PIPELINE.md)
 and [Security Policy](SECURITY.md).
 
 **Coverage note:** Dependency scanners require supported manifests or

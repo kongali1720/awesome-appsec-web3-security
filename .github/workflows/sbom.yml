@@ -83,11 +83,20 @@ jobs:
             --sbom sbom.spdx.json \
             --policy sbom-policy.json
 
-      - name: Test SBOM policy engine
+      - name: Generate SBOM quality and dependency intelligence
+        run: |
+          set -euo pipefail
+          python3 scripts/sbom_quality.py \
+            --sbom sbom.spdx.json \
+            --policy sbom-quality-policy.json \
+            --json-out reports/sbom-quality/sbom-quality.json \
+            --markdown-out reports/sbom-quality/sbom-quality.md
+
+      - name: Test SBOM security and quality engines
         run: |
           python3 -m unittest discover \
             -s tests/security \
-            -p 'test_sbom_policy.py' \
+            -p 'test_sbom_*.py' \
             -v
 
       - name: Generate and verify SHA-256 checksum
@@ -107,6 +116,8 @@ jobs:
           path: |
             sbom.spdx.json
             sbom.spdx.json.sha256
+            reports/sbom-quality/sbom-quality.json
+            reports/sbom-quality/sbom-quality.md
           if-no-files-found: error
           retention-days: 30
   verify-sbom:

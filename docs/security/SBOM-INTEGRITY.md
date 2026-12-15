@@ -201,3 +201,23 @@ conflicting package identity:
 This avoids treating repeated component references as separate
 vulnerable dependencies while retaining detection of inconsistent
 package identity metadata.
+
+## SBOM Quality Intelligence (v1.6.0)
+
+The generation workflow also produces a machine-readable JSON report
+and a human-readable Markdown scorecard.
+
+The report measures PURL, version, supplier, and license metadata
+coverage, summarizes license metadata, and evaluates dependency depth
+when SPDX relationships are available.
+
+Direct and transitive dependencies are classified only from document
+`DESCRIBES` roots and package `DEPENDS_ON` edges. If these relationships
+are missing or incomplete, the report explicitly marks graph analysis
+as unavailable or incomplete.
+
+The metadata completeness score is not a vulnerability score or a
+security certification. The OSV scan remains a separate control.
+
+See [SBOM Quality & Supply Chain Intelligence](SBOM-QUALITY-INTELLIGENCE.md)
+for methodology and limitations.
