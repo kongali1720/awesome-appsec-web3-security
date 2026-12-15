@@ -16,14 +16,16 @@
   <a href="https://github.com/kongali1720">
     <img src="https://img.shields.io/badge/Maintainer-KONGALI1720-0D1117?style=for-the-badge&logo=github&logoColor=00FF41" alt="Maintainer">
   </a>
-  <img src="https://img.shields.io/badge/Domain-AppSec%20%7C%20FinTech%20%7C%20Web3-00FF41?style=for-the-badge&style=flat-square" alt="Domain">
-  <a href="#contributing">
+  <img src="https://img.shields.io/badge/Domain-AppSec%20%7C%20FinTech%20%7C%20Web3-00FF41?style=for-the-badge" alt="Domain">
+  <a href="https://github.com/kongali1720/awesome-appsec-web3-security/actions/workflows/link-checker.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/kongali1720/awesome-appsec-web3-security/link-checker.yml?style=for-the-badge&label=Links%20Audit&logo=githubactions&logoColor=white" alt="Links Audit">
+  </a>
+  <a href="#-7-contributing">
     <img src="https://img.shields.io/badge/PRs-Welcome-00FF41?style=for-the-badge&logo=git&logoColor=0D1117" alt="PRs Welcome">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License">
   </a>
-  <img src="https://img.shields.io/badge/Workflow-WSL2%20%7C%20Linux%20%7C%20Cloud-1F2937?style=for-the-badge&logo=linux&logoColor=00FF41" alt="Workflow">
 </p>
 
 <p align="center">
