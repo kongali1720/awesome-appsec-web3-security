@@ -3,8 +3,8 @@
 ## Purpose
 
 This document describes the SBOM integrity controls introduced
-in AppSec v1.4.0 and the signed artifact provenance enhancement
-introduced in AppSec v1.4.1.
+in AppSec v1.4.0, signed artifact provenance introduced in
+v1.4.1, and automated consumer verification introduced in v1.4.2.
 
 ## Generation
 
@@ -13,7 +13,7 @@ using Anchore Syft.
 
 ## Validation
 
-The workflow validates:
+The generation workflow validates:
 
 - SPDX document version metadata
 - Document license declaration
@@ -48,7 +48,7 @@ workflow identity, commit and triggering event.
 The attestation is signed through Sigstore and published
 to the GitHub artifact attestations service.
 
-The workflow requires:
+The generation workflow requires:
 
 - `id-token: write`
 - `attestations: write`
@@ -58,21 +58,56 @@ for 30 days. The attestation is stored separately by GitHub.
 
 ## Consumer Verification
 
-Download and extract the SBOM artifact, then install and
-authenticate GitHub CLI if required.
+Consumers can download and extract the SBOM artifact, then verify
+its signed provenance using GitHub CLI.
 
-Verify the signed provenance with:
+Example:
 
 ```bash
 gh attestation verify sbom.spdx.json \
-  -R kongali1720/awesome-appsec-web3-security
+  --repo kongali1720/awesome-appsec-web3-security \
+  --signer-workflow kongali1720/awesome-appsec-web3-security/.github/workflows/sbom.yml
 ```
 
-A successful verification confirms that the attestation
-is valid and matches the expected repository identity.
+Use GitHub CLI v2.50.0 or newer with access to the repository
+attestation data.
+
+A successful verification confirms that the attestation matches
+the expected repository and signer workflow identity.
 
 If verification fails, do not treat the SBOM as trusted
 until the issue has been investigated.
+
+## Automated Consumer Verification
+
+Consumer verification runs as a separate job in the
+`SBOM Generation` workflow after the `generate-sbom` job
+completes successfully.
+
+The verification job uses the artifact uploaded by the
+generation job in the same workflow run. It performs these checks:
+
+1. Downloads the SBOM and checksum artifact.
+2. Confirms that both files exist and are non-empty.
+3. Verifies the SHA-256 checksum.
+4. Verifies the signed SLSA provenance attestation.
+5. Checks the expected repository and signer workflow identity.
+6. Creates a separate modified SBOM copy and confirms that
+   attestation verification rejects the modified digest.
+
+The negative test never modifies the original downloaded SBOM.
+
+The consumer verification job uses read-only permissions:
+
+- `actions: read`
+- `attestations: read`
+- `contents: read`
+
+The generation and verification jobs are connected through
+the workflow's job dependency. The consumer verification job
+does not use the `workflow_run` trigger.
+
+A failure in any required verification step fails the workflow.
 
 ## Security Limitations
 
@@ -81,9 +116,12 @@ until the issue has been investigated.
   not the completeness or correctness of its package inventory.
 - Provenance does not independently guarantee that source
   dependencies are safe.
-- Consumers must verify attestations before relying on them.
+- Consumer verification confirms the attested artifact identity
+  and provenance, not the safety of every listed dependency.
 - SBOM completeness depends on the components and dependency
   data detected by the generator.
+- The negative test checks digest binding and rejection of a
+  modified artifact; it does not test every possible attack.
 
 ## Artifact Retention
 
@@ -95,7 +133,7 @@ the GitHub attestations service.
 
 ## Future Work
 
-- SBOM consumer verification automation
 - Release artifact provenance
 - Dependency lockfile reproducibility
 - SBOM policy enforcement
+- Automated SBOM quality and completeness assessment
