@@ -183,7 +183,6 @@ the GitHub attestations service.
 - SBOM policy enforcement
 - Automated SBOM quality and completeness assessment
 
-
 ### Package URL Identity Policy
 
 A Package URL can appear in multiple SPDX package records when
