@@ -76,6 +76,20 @@ jobs:
           print("SPDX structural validation: PASS")
           PY
 
+      - name: Run SBOM policy enforcement
+        run: |
+          set -euo pipefail
+          python3 scripts/sbom_policy.py \\
+            --sbom sbom.spdx.json \\
+            --policy sbom-policy.json
+
+      - name: Test SBOM policy engine
+        run: |
+          python3 -m unittest discover \\
+            -s tests/security \\
+            -p 'test_sbom_policy.py' \\
+            -v
+
       - name: Generate and verify SHA-256 checksum
         run: |
           sha256sum sbom.spdx.json > sbom.spdx.json.sha256
@@ -148,6 +162,16 @@ jobs:
           gh attestation verify artifacts/sbom/sbom.spdx.json \
             --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/sbom.yml"
+
+      - name: Scan generated SBOM with OSV-Scanner
+        run: |
+          set -euo pipefail
+
+          docker run --rm \\
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \\
+            ghcr.io/google/osv-scanner:v2.7.1 \\
+            scan source \\
+            -L /workspace/artifacts/sbom/sbom.spdx.json
 
       - name: Negative test - reject tampered SBOM
         shell: bash
