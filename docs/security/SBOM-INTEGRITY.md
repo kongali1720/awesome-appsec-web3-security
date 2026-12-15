@@ -109,6 +109,52 @@ does not use the `workflow_run` trigger.
 
 A failure in any required verification step fails the workflow.
 
+
+## SBOM Policy Enforcement
+
+The repository evaluates generated SPDX SBOM documents against
+the versioned policy in `sbom-policy.json`.
+
+The policy engine checks:
+
+- Package names and SPDX identifiers.
+- Duplicate SPDX package identifiers.
+- Duplicate Package URLs.
+- Required Package URLs when enabled by policy.
+- Explicitly blocked SPDX license identifiers.
+- Unknown license metadata, as warning or failure according
+  to policy configuration.
+
+The initial policy intentionally has an empty blocked-license
+list and does not fail on unknown license metadata. These settings
+must be reviewed and configured according to the organization's
+actual licensing requirements before enforcing license restrictions.
+
+Policy violations fail the SBOM generation job.
+
+Unit tests cover valid packages, blocked licenses, duplicate
+Package URLs, and required Package URL enforcement.
+
+## SBOM Vulnerability Intelligence
+
+After the SBOM has been downloaded and its signed provenance
+verified, the consumer job scans that exact SPDX file using
+OSV-Scanner v2.7.1.
+
+The scanner checks package information in the SBOM against
+the OSV vulnerability database. A vulnerability scan failure
+fails the consumer verification job.
+
+This SBOM-level scan complements the repository-level OSV
+dependency scan; the two scans have different inputs.
+
+The scanner container uses the versioned image tag
+`ghcr.io/google/osv-scanner:v2.7.1`.
+
+The scan does not establish that a package is safe from
+vulnerabilities that are absent from the OSV database.
+
+
 ## Security Limitations
 
 - A checksum alone does not establish authenticity or provenance.

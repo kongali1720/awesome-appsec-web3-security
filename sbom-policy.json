@@ -1,0 +1,7 @@
+{
+  "policy_version": "1.0",
+  "minimum_package_count": 0,
+  "require_package_purl": false,
+  "fail_on_unknown_license": false,
+  "blocked_license_ids": []
+}
