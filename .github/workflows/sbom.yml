@@ -11,12 +11,14 @@ permissions: {}
 
 jobs:
   generate-sbom:
-    name: Generate and Validate SPDX SBOM
+    name: Generate, Validate and Attest SPDX SBOM
     runs-on: ubuntu-latest
 
     permissions:
       actions: write
       contents: read
+      id-token: write
+      attestations: write
 
     steps:
       - name: Checkout repository
@@ -78,6 +80,11 @@ jobs:
         run: |
           sha256sum sbom.spdx.json > sbom.spdx.json.sha256
           sha256sum --check sbom.spdx.json.sha256
+
+      - name: Generate signed SBOM artifact provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: sbom.spdx.json
 
       - name: Upload SBOM and integrity checksum
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
