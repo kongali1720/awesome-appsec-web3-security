@@ -123,10 +123,24 @@
 
 ---
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/kongali1720/KongWallet-Payment-Gateway-API/main/kop_surat.jpg" width="100%" alt="KONGALI1720 Official Header">
-</p>
+## ☕ Support the Project
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/kongali1720/kongali1720/main/kongali1720-github-profile-banner.png" width="100%" alt="KONGALI1720 Banner">
-</p>
+If this project has helped your research, learning, or security operations, consider supporting its continued development.
+
+<div align="center">
+
+<a href="https://www.paypal.com/paypalme/bungtempong99">
+<img src="https://img.shields.io/badge/☕-Support_Development-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000">
+</a>
+
+</div>
+
+Your support helps sustain development, improve documentation,
+maintain existing projects, build new tools, and dedicate more time
+to open-source work.
+
+---
+
+<div align="center">
+
+### BUILD · SECURE · ANALYZE · INNOVATE
