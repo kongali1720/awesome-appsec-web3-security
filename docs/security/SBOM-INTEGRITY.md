@@ -118,7 +118,8 @@ The policy engine checks:
 
 - Package names and SPDX identifiers.
 - Duplicate SPDX package identifiers.
-- Duplicate Package URLs.
+- Repeated Package URLs with consistent package identity are reported as warnings.
+- Conflicting package names or versions for the same Package URL fail policy validation.
 - Required Package URLs when enabled by policy.
 - Explicitly blocked SPDX license identifiers.
 - Unknown license metadata, as warning or failure according
@@ -181,3 +182,22 @@ the GitHub attestations service.
 - Dependency lockfile reproducibility
 - SBOM policy enforcement
 - Automated SBOM quality and completeness assessment
+
+### Package URL Identity Policy
+
+A Package URL can appear in multiple SPDX package records when
+the SBOM generator represents repeated references to the same
+component.
+
+The policy therefore distinguishes repeated metadata from
+conflicting package identity:
+
+- Same PURL, same normalized package name and version:
+  warning; policy evaluation continues.
+- Same PURL, conflicting package name or version:
+  policy violation; evaluation fails.
+- Duplicate SPDX identifiers remain a policy violation.
+
+This avoids treating repeated component references as separate
+vulnerable dependencies while retaining detection of inconsistent
+package identity metadata.

@@ -75,7 +75,19 @@ class SBOMPolicyTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("blocked license", result.stdout)
 
-    def test_duplicate_purl_fails(self):
+    def test_repeated_purl_with_consistent_identity_warns(self):
+        result = self.run_policy(
+            [
+                sample_package("example", "SPDXRef-first"),
+                sample_package("example", "SPDXRef-second")
+            ],
+            {"blocked_license_ids": []}
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("repeated Package URL", result.stdout)
+        self.assertIn("SBOM POLICY: PASS", result.stdout)
+
+    def test_conflicting_identity_for_same_purl_fails(self):
         result = self.run_policy(
             [
                 sample_package("first", "SPDXRef-first"),
@@ -84,7 +96,7 @@ class SBOMPolicyTests(unittest.TestCase):
             {"blocked_license_ids": []}
         )
         self.assertEqual(result.returncode, 1)
-        self.assertIn("duplicate Package URL", result.stdout)
+        self.assertIn("conflicting package identity", result.stdout)
 
     def test_missing_purl_fails_when_required(self):
         package = sample_package()
