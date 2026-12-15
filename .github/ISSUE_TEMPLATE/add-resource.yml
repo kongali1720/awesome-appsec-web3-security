@@ -1,0 +1,42 @@
+name: Propose Security Resource
+description: Suggest a new AppSec, FinTech, or Web3 security tool, standard, or audit reference
+title: "[Resource]: "
+labels: ["enhancement", "curation"]
+body:
+
+type: input
+id: resource_name
+attributes:
+label: Resource Name
+placeholder: e.g., Foundry / OWASP API Security Top 10
+validations:
+required: true
+
+type: input
+id: resource_url
+attributes:
+label: Official URL
+placeholder: https://
+validations:
+required: true
+
+type: dropdown
+id: category
+attributes:
+label: Target Category
+options:
+- "1. API, Auth & Payment Gateway Security"
+- "2. Smart Contract & EVM Audit Tools"
+- "3. Threat Intelligence, CVE & Exploit Feeds"
+- "4. Server, TLS, Container & Runtime Hardening"
+- "5. Security Standards & Audit Methodologies"
+validations:
+required: true
+
+type: textarea
+id: description
+attributes:
+label: Security Value & Context
+description: Explain how defenders, auditors, or engineers use this resource.
+validations:
+required: true
