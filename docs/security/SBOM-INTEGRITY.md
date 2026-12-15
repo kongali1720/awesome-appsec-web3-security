@@ -109,7 +109,6 @@ does not use the `workflow_run` trigger.
 
 A failure in any required verification step fails the workflow.
 
-
 ## SBOM Policy Enforcement
 
 The repository evaluates generated SPDX SBOM documents against
@@ -153,7 +152,6 @@ The scanner container uses the versioned image tag
 
 The scan does not establish that a package is safe from
 vulnerabilities that are absent from the OSV database.
-
 
 ## Security Limitations
 
