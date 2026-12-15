@@ -1,2 +1,4 @@
-# Security tooling dependency; not an application runtime dependency.
+# Security tooling dependencies; not application runtime dependencies.
 scancode-toolkit==33.0.0
+pygments==2.20.0
+requests==2.33.0
