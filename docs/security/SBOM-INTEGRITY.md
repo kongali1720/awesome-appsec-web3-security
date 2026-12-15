@@ -80,31 +80,32 @@ until the issue has been investigated.
 
 ## Automated Consumer Verification
 
-The repository includes:
+Consumer verification runs as a separate job in the
+`SBOM Generation` workflow after the `generate-sbom` job
+completes successfully.
 
-`.github/workflows/sbom-consumer-verification.yml`
+The verification job uses the artifact uploaded by the
+generation job in the same workflow run. It performs these checks:
 
-The workflow listens for completion of `SBOM Generation`
-on the `main` branch and proceeds only when the generation
-workflow succeeds.
-
-It performs these checks:
-
-1. Downloads the SBOM artifact from the originating workflow run.
-2. Confirms that the SBOM and checksum files exist.
+1. Downloads the SBOM and checksum artifact.
+2. Confirms that both files exist and are non-empty.
 3. Verifies the SHA-256 checksum.
 4. Verifies the signed SLSA provenance attestation.
-5. Confirms the expected repository and signer workflow.
+5. Checks the expected repository and signer workflow identity.
 6. Creates a separate modified SBOM copy and confirms that
    attestation verification rejects the modified digest.
 
 The negative test never modifies the original downloaded SBOM.
 
-The consumer verification workflow uses read-only permissions:
+The consumer verification job uses read-only permissions:
 
 - `actions: read`
 - `attestations: read`
 - `contents: read`
+
+The generation and verification jobs are connected through
+the workflow's job dependency. The consumer verification job
+does not use the `workflow_run` trigger.
 
 A failure in any required verification step fails the workflow.
 
