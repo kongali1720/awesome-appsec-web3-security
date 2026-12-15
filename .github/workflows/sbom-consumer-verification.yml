@@ -1,0 +1,98 @@
+name: SBOM Consumer Verification
+
+on:
+  workflow_run:
+    workflows:
+      - SBOM Generation
+    types:
+      - completed
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  verify-sbom:
+    name: Verify SBOM Provenance and Tamper Resistance
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      actions: read
+      attestations: read
+      contents: read
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Download SBOM from originating workflow run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: awesome-appsec-web3-security-sbom
+          path: artifacts/sbom
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Check GitHub CLI attestation support
+        run: |
+          gh version
+          gh attestation verify --help >/dev/null
+          echo "GitHub CLI attestation support: PASS"
+
+      - name: Validate downloaded SBOM and checksum
+        run: |
+          set -euo pipefail
+
+          SBOM="artifacts/sbom/sbom.spdx.json"
+          CHECKSUM="artifacts/sbom/sbom.spdx.json.sha256"
+
+          test -s "$SBOM"
+          test -s "$CHECKSUM"
+
+          (
+            cd artifacts/sbom
+            sha256sum --check sbom.spdx.json.sha256
+          )
+
+          echo "Downloaded SBOM and SHA-256 validation: PASS"
+
+      - name: Verify signed SLSA provenance
+        run: |
+          gh attestation verify artifacts/sbom/sbom.spdx.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/sbom.yml"
+
+      - name: Negative test - reject tampered SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ORIGINAL="artifacts/sbom/sbom.spdx.json"
+          TAMPERED="artifacts/sbom/sbom.tampered.spdx.json"
+
+          cp "$ORIGINAL" "$TAMPERED"
+
+          # Modify only the test copy. Never alter the original artifact.
+          printf '\n' >> "$TAMPERED"
+
+          set +e
+          VERIFY_OUTPUT=$(
+            gh attestation verify "$TAMPERED" \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/sbom.yml" \
+              2>&1
+          )
+          VERIFY_STATUS=$?
+          set -e
+
+          printf '%s\n' "$VERIFY_OUTPUT"
+
+          if [ "$VERIFY_STATUS" -eq 0 ]; then
+            echo "::error::Tampered SBOM unexpectedly passed attestation verification."
+            exit 1
+          fi
+
+          echo "Negative test: tampered SBOM rejected as expected."
