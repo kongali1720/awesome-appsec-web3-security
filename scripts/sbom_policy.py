@@ -35,7 +35,7 @@ def evaluate(sbom, policy):
 
     blocked = set(policy.get("blocked_license_ids", []))
     seen_ids = set()
-    seen_purls = set()
+    seen_purls = {}
     unknown_licenses = 0
 
     for index, package in enumerate(packages):
@@ -83,10 +83,29 @@ def evaluate(sbom, policy):
             errors.append(f"{prefix}: Package URL is required but missing.")
 
         for purl in package_purls:
-            if purl in seen_purls:
-                errors.append(f"{prefix}: duplicate Package URL {purl}.")
+            identity = (
+                (name.strip().casefold() if isinstance(name, str) else None),
+                (
+                    package.get("versionInfo").strip()
+                    if isinstance(package.get("versionInfo"), str)
+                    else None
+                ),
+            )
+
+            previous = seen_purls.get(purl)
+
+            if previous is None:
+                seen_purls[purl] = identity
+            elif previous == identity:
+                warnings.append(
+                    f"{prefix}: repeated Package URL with consistent "
+                    f"package identity: {purl}."
+                )
             else:
-                seen_purls.add(purl)
+                errors.append(
+                    f"{prefix}: conflicting package identity for "
+                    f"Package URL {purl}: {previous!r} vs {identity!r}."
+                )
 
         license_values = [
             package.get("licenseDeclared"),
