@@ -2,5 +2,5 @@
 scancode-toolkit==33.0.0
 pygments==2.20.0
 requests==2.33.0
-certifi==2026.10.18
+certifi==2026.11.20
 idna==3.15
