@@ -1,0 +1,54 @@
+name: Security Control Assessment
+
+on:
+  push:
+    branches:
+      - main
+      - feature/security-control-evidence-matrix
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  security-control-tests:
+    name: Validate Security Control Registry
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Compile assessment engine
+        run: python -m py_compile scripts/security_control_audit.py
+
+      - name: Run unit tests
+        run: |
+          python -m unittest discover \
+            -s tests/security \
+            -p "test_security_control_audit.py" \
+            -v
+
+      - name: Generate assessment reports
+        run: python scripts/security_control_audit.py
+
+      - name: Upload assessment reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: security-control-assessment-report
+          path: |
+            reports/security/assessment-report.json
+            reports/security/assessment-report.md
+          if-no-files-found: error
+          retention-days: 14
