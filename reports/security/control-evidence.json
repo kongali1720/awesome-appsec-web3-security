@@ -1,0 +1,287 @@
+{
+  "assessment_id": "APPSEC-28-CONTROLS-001",
+  "version": "1.0.0",
+  "description": "Security control evidence registry",
+  "controls": [
+    {
+      "id": "API-001",
+      "domain": "API",
+      "title": "API authentication",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "API-002",
+      "domain": "API",
+      "title": "Authorization and access control",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "API-003",
+      "domain": "API",
+      "title": "Input validation",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "API-004",
+      "domain": "API",
+      "title": "Rate limiting and abuse protection",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "API-005",
+      "domain": "API",
+      "title": "API security logging",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-001",
+      "domain": "PAYMENT",
+      "title": "Payment request integrity",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-002",
+      "domain": "PAYMENT",
+      "title": "Webhook signature verification",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-003",
+      "domain": "PAYMENT",
+      "title": "Webhook replay protection",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-004",
+      "domain": "PAYMENT",
+      "title": "Idempotency enforcement",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-005",
+      "domain": "PAYMENT",
+      "title": "Ledger consistency",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-006",
+      "domain": "PAYMENT",
+      "title": "Transaction state validation",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "PAYMENT-007",
+      "domain": "PAYMENT",
+      "title": "Payment reconciliation",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-001",
+      "domain": "WEB3",
+      "title": "Smart contract access control",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-002",
+      "domain": "WEB3",
+      "title": "Smart contract input validation",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-003",
+      "domain": "WEB3",
+      "title": "Reentrancy protection",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-004",
+      "domain": "WEB3",
+      "title": "Integer overflow and underflow protection",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-005",
+      "domain": "WEB3",
+      "title": "Oracle and price feed validation",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-006",
+      "domain": "WEB3",
+      "title": "Token approval safety",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-007",
+      "domain": "WEB3",
+      "title": "Contract upgrade security",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "WEB3-008",
+      "domain": "WEB3",
+      "title": "Smart contract testing and verification",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-001",
+      "domain": "INFRA",
+      "title": "TLS configuration",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-002",
+      "domain": "INFRA",
+      "title": "SSH hardening",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-003",
+      "domain": "INFRA",
+      "title": "Firewall policy",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-004",
+      "domain": "INFRA",
+      "title": "Operating system patching",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-005",
+      "domain": "INFRA",
+      "title": "Secrets management",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-006",
+      "domain": "INFRA",
+      "title": "Container security",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-007",
+      "domain": "INFRA",
+      "title": "Runtime monitoring",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    },
+    {
+      "id": "INFRA-008",
+      "domain": "INFRA",
+      "title": "Incident response readiness",
+      "status": "NOT_VERIFIED",
+      "evidence": [],
+      "verified_by": null,
+      "verified_at": null,
+      "rationale": null
+    }
+  ]
+}
