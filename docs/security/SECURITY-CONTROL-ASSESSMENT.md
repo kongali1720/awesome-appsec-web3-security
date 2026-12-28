@@ -64,7 +64,7 @@ sensitive personal information in the evidence registry.
 ```bash
 python scripts/security_control_audit.py
 python -m unittest discover -s tests/security -p "test_security_control_audit.py" -v
-mitations
+Limitations
 This engine validates registry structure and evidence metadata only.
 
 A PASS status is not proof that a security control is effective.
